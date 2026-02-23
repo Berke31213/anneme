@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <style>
+        body { 
+            margin: 0; background: #1a000a; overflow: hidden; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+        }
+        
+        /* Başlık stili */
+        .text {
+            position: absolute; top: 5%; width: 100%; text-align: center;
+            color: #ffd700; font-size: 4rem; font-weight: bold;
+            text-shadow: 0 0 10px rgba(255,215,0,0.5);
+            z-index: 20;
+        }
+
+        /* Büyütülmüş Altın Çerçeve */
+        .frame-container {
+            position: absolute; top: 55%; left: 50%; 
+            transform: translate(-50%, -50%);
+            padding: 20px; 
+            border: 20px solid;
+            border-image: linear-gradient(to bottom right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c) 30;
+            box-shadow: 0 0 60px rgba(191, 149, 63, 0.4);
+            background: #000;
+        }
+        
+        /* Fotoğraf boyutu */
+        img { 
+            width: 500px; height: 600px; 
+            object-fit: cover; display: block; 
+        }
+
+        #canvas { position: absolute; top: 0; left: 0; pointer-events: none; }
+    </style>
+</head>
+<body>
+    <div class="text">İyi ki Doğdun Annem!</div>
+    
+    <div class="frame-container">
+        <img src="dg.jpg" alt="Canım Annem">
+    </div>
+
+    <canvas id="canvas"></canvas>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+
+        let particles = [];
+        const symbols = ['❤️', '🌸', '🌹', '✨', '💖'];
+
+        function createExplosion(x, y) {
+            for(let i=0; i<12; i++) {
+                particles.push({
+                    x, y, size: Math.random()*25+15,
+                    vx: Math.random()*8-4, vy: Math.random()*8-4,
+                    symbol: symbols[Math.floor(Math.random()*symbols.length)],
+                    alpha: 1
+                });
+            }
+        }
+
+        // Otomatik Tetikleme: Daha sık ve rastgele patlamalar
+        setInterval(() => {
+            const rx = Math.random() * window.innerWidth;
+            const ry = Math.random() * window.innerHeight;
+            createExplosion(rx, ry);
+        }, 1000);
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p, i) => {
+                p.x += p.vx; p.y += p.vy; p.alpha -= 0.01;
+                ctx.globalAlpha = p.alpha;
+                ctx.font = `${p.size}px Arial`;
+                ctx.fillText(p.symbol, p.x, p.y);
+                if(p.alpha <= 0) particles.splice(i, 1);
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+		<div style="position: absolute; bottom: 20px; width: 100%; text-align: center; color: rgba(255, 255, 255, 0.7); font-family: 'Segoe UI', sans-serif; font-size: 1rem; z-index: 100;">
+    "Dünyanın en güzel annesine, kendi ellerimle kodladığım bir hediye. Seni çok seviyorum!" ❤️
+</div>
+</body>
+</html>
